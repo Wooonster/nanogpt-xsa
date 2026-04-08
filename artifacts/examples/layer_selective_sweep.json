@@ -1,0 +1,8 @@
+{
+  "points": [
+    {"mode": "first_third", "val_loss": 2.947},
+    {"mode": "last_third", "val_loss": 2.923},
+    {"mode": "alternate", "val_loss": 2.931},
+    {"mode": "all_layers", "val_loss": 2.916}
+  ]
+}

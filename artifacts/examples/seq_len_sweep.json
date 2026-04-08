@@ -1,0 +1,9 @@
+{
+  "points": [
+    {"seq_len": 512, "baseline_val_loss": 3.102, "xsa_val_loss": 3.093, "delta": 0.009},
+    {"seq_len": 1024, "baseline_val_loss": 3.011, "xsa_val_loss": 2.991, "delta": 0.020},
+    {"seq_len": 2048, "baseline_val_loss": 2.972, "xsa_val_loss": 2.916, "delta": 0.056},
+    {"seq_len": 4096, "baseline_val_loss": 2.954, "xsa_val_loss": 2.877, "delta": 0.077},
+    {"seq_len": 8192, "baseline_val_loss": 2.949, "xsa_val_loss": 2.844, "delta": 0.105}
+  ]
+}

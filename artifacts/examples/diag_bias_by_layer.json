@@ -1,0 +1,32 @@
+{
+  "runs": [
+    {
+      "label": "baseline",
+      "summary": {
+        "diag_attn_mean": 0.161,
+        "cos_y_vi_mean": 0.372,
+        "cos_z_vi_mean": 0.372
+      },
+      "layers": [
+        {"layer_idx": 0, "diag_attn_mean": 0.118, "cos_y_vi_mean": 0.246, "cos_z_vi_mean": 0.246},
+        {"layer_idx": 1, "diag_attn_mean": 0.144, "cos_y_vi_mean": 0.313, "cos_z_vi_mean": 0.313},
+        {"layer_idx": 2, "diag_attn_mean": 0.177, "cos_y_vi_mean": 0.401, "cos_z_vi_mean": 0.401},
+        {"layer_idx": 3, "diag_attn_mean": 0.205, "cos_y_vi_mean": 0.529, "cos_z_vi_mean": 0.529}
+      ]
+    },
+    {
+      "label": "xsa",
+      "summary": {
+        "diag_attn_mean": 0.157,
+        "cos_y_vi_mean": 0.361,
+        "cos_z_vi_mean": 0.022
+      },
+      "layers": [
+        {"layer_idx": 0, "diag_attn_mean": 0.116, "cos_y_vi_mean": 0.238, "cos_z_vi_mean": 0.028},
+        {"layer_idx": 1, "diag_attn_mean": 0.141, "cos_y_vi_mean": 0.301, "cos_z_vi_mean": 0.018},
+        {"layer_idx": 2, "diag_attn_mean": 0.173, "cos_y_vi_mean": 0.387, "cos_z_vi_mean": 0.021},
+        {"layer_idx": 3, "diag_attn_mean": 0.198, "cos_y_vi_mean": 0.518, "cos_z_vi_mean": 0.019}
+      ]
+    }
+  ]
+}

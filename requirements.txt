@@ -1,0 +1,9 @@
+datasets
+marimo
+numpy
+swanlab
+tiktoken
+torch
+transformers
+tqdm
+wandb

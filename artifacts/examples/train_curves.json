@@ -1,0 +1,30 @@
+{
+  "runs": [
+    {
+      "label": "baseline",
+      "summary": {
+        "best_val_loss": 2.972
+      },
+      "history": [
+        {"iter": 0, "train_loss": 5.51, "val_loss": 5.43, "mfu": 0.0},
+        {"iter": 1000, "train_loss": 3.48, "val_loss": 3.41, "mfu": 37.9},
+        {"iter": 2000, "train_loss": 3.14, "val_loss": 3.08, "mfu": 39.6},
+        {"iter": 4000, "train_loss": 3.03, "val_loss": 2.99, "mfu": 40.2},
+        {"iter": 8000, "train_loss": 3.00, "val_loss": 2.972, "mfu": 40.8}
+      ]
+    },
+    {
+      "label": "xsa",
+      "summary": {
+        "best_val_loss": 2.916
+      },
+      "history": [
+        {"iter": 0, "train_loss": 5.51, "val_loss": 5.42, "mfu": 0.0},
+        {"iter": 1000, "train_loss": 3.44, "val_loss": 3.36, "mfu": 37.4},
+        {"iter": 2000, "train_loss": 3.08, "val_loss": 3.01, "mfu": 39.1},
+        {"iter": 4000, "train_loss": 2.96, "val_loss": 2.94, "mfu": 39.8},
+        {"iter": 8000, "train_loss": 2.93, "val_loss": 2.916, "mfu": 40.1}
+      ]
+    }
+  ]
+}
