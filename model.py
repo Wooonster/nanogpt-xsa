@@ -205,9 +205,9 @@ class CausalSelfAttention(nn.Module):
         v_norm = F.normalize(v, dim=-1, eps=self.xsa_eps)
         stats = {
             "layer_idx": self.layer_idx,
-            "diag_attn_mean": att.diagonal(dim1=-2, dim2=-1).mean().detach(),
-            "cos_y_vi_mean": F.cosine_similarity(y, v_norm, dim=-1).mean().detach(),
-            "cos_z_vi_mean": F.cosine_similarity(z, v_norm, dim=-1).mean().detach(),
+            "diag_attn_mean": float(att.diagonal(dim1=-2, dim2=-1).mean().item()),
+            "cos_y_vi_mean": float(F.cosine_similarity(y, v_norm, dim=-1).mean().item()),
+            "cos_z_vi_mean": float(F.cosine_similarity(z, v_norm, dim=-1).mean().item()),
             "xsa_enabled": self.use_xsa,
             "xsa_alpha": self.xsa_alpha if self.use_xsa else 0.0,
         }
@@ -330,9 +330,9 @@ class GPT(nn.Module):
 
         stats = {
             "layers": attn_stats,
-            "diag_attn_mean": float(torch.stack([s["diag_attn_mean"] for s in attn_stats]).mean().item()),
-            "cos_y_vi_mean": float(torch.stack([s["cos_y_vi_mean"] for s in attn_stats]).mean().item()),
-            "cos_z_vi_mean": float(torch.stack([s["cos_z_vi_mean"] for s in attn_stats]).mean().item()),
+            "diag_attn_mean": float(sum(s["diag_attn_mean"] for s in attn_stats) / len(attn_stats)),
+            "cos_y_vi_mean": float(sum(s["cos_y_vi_mean"] for s in attn_stats) / len(attn_stats)),
+            "cos_z_vi_mean": float(sum(s["cos_z_vi_mean"] for s in attn_stats) / len(attn_stats)),
         }
         return logits, loss, stats
 

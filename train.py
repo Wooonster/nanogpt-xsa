@@ -284,6 +284,7 @@ tracker = ExperimentTracker(
     run_group=run_group,
     run_name=run_name,
     cwd=os.getcwd(),
+    resume=(init_from == "resume"),
 )
 
 

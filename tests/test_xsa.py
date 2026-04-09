@@ -4,6 +4,7 @@ import unittest
 import torch
 
 from model import GPT, GPTConfig
+from tracking import ExperimentTracker
 
 
 class XSATest(unittest.TestCase):
@@ -55,6 +56,34 @@ class XSATest(unittest.TestCase):
             restored.load_state_dict(checkpoint["model"])
         logits_after, _ = restored(idx, idx)
         self.assertTrue(torch.allclose(logits_before, logits_after, atol=1e-6))
+
+    def test_tracker_resume_appends_existing_history(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tracker = ExperimentTracker(
+                config={"foo": "bar"},
+                out_dir=tmpdir,
+                master_process=True,
+                cwd=".",
+            )
+            tracker.add_train_curve_point({"iter": 10, "val_loss": 1.23})
+            tracker.add_diagnostics({"iter": 10, "summary": {"diag_attn_mean": 0.1}, "layers": []})
+
+            resumed = ExperimentTracker(
+                config={"foo": "bar"},
+                out_dir=tmpdir,
+                master_process=True,
+                cwd=".",
+                resume=True,
+            )
+            resumed.add_train_curve_point({"iter": 20, "val_loss": 1.11})
+            resumed.add_diagnostics({"iter": 20, "summary": {"diag_attn_mean": 0.2}, "layers": []})
+
+            self.assertEqual(len(resumed.history), 2)
+            self.assertEqual(resumed.history[0]["iter"], 10)
+            self.assertEqual(resumed.history[1]["iter"], 20)
+            self.assertEqual(len(resumed.diagnostics), 2)
+            self.assertEqual(resumed.diagnostics[0]["iter"], 10)
+            self.assertEqual(resumed.diagnostics[1]["iter"], 20)
 
 
 if __name__ == "__main__":
